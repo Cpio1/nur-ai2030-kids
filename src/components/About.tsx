@@ -3,15 +3,15 @@
 import { motion } from "framer-motion";
 import { Clock3, Languages } from "lucide-react";
 import { useLang } from "@/i18n/LanguageProvider";
-import { Img } from "./decor/Img";
+import { Deco, Img } from "./decor/Img";
 import { CssPlanet, Nebula, Orbit, Star, StarField } from "./decor/Shapes";
-import { Heading, Section, reveal } from "./Section";
+import { Heading, Section, inView } from "./Section";
 
 const VALUES = [
-  { img: "/images/decorations/growing-heart.png", bg: "#FFE3F0", shape: "58% 42% 52% 48% / 46% 54% 46% 54%" },
-  { img: "/images/decorations/seedling.png", bg: "#E3F7EE", shape: "44% 56% 40% 60% / 58% 42% 58% 42%" },
-  { img: "/images/decorations/shield.png", bg: "#E4F2FF", shape: "52% 48% 60% 40% / 40% 60% 40% 60%" },
-  { img: "/images/decorations/artist-palette.png", bg: "#FFF4D6", shape: "40% 60% 48% 52% / 54% 46% 54% 46%" },
+  { img: "/images/decorations/growing-heart.webp", bg: "#FFE3F0", shape: "58% 42% 52% 48% / 46% 54% 46% 54%" },
+  { img: "/images/decorations/seedling.webp", bg: "#E3F7EE", shape: "44% 56% 40% 60% / 58% 42% 58% 42%" },
+  { img: "/images/decorations/shield.webp", bg: "#E4F2FF", shape: "52% 48% 60% 40% / 40% 60% 40% 60%" },
+  { img: "/images/decorations/artist-palette.webp", bg: "#FFF4D6", shape: "40% 60% 48% 52% / 54% 46% 54% 46%" },
 ];
 
 const STARS = [
@@ -34,14 +34,11 @@ export function About() {
       <div className="container-x grid items-center gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
         {/* Композиция: планета + космонавт */}
         <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          {...inView(0.3)}
           className="decor relative mx-auto aspect-square w-full max-w-[min(56vw,28svh,280px)] sm:max-w-[min(340px,34svh)] lg:max-w-[min(100%,calc(100svh-var(--header-h)-160px),440px)]"
           aria-hidden="true"
         >
-          <Orbit className="inset-[-4%] animate-spin-slower" color="#A5D8FF" style={{ opacity: 0.7 }} />
+          <Orbit className="inset-[-4%]" color="#A5D8FF" style={{ opacity: 0.7 }} />
           <div
             className="planet absolute inset-[10%]"
             style={{ background: "radial-gradient(circle at 34% 30%, #FFF7DA 0%, #FFE08A 50%, #FFC24D 100%)" }}
@@ -51,18 +48,10 @@ export function About() {
             <span className="absolute left-[30%] top-[70%] h-[9%] w-[9%] rounded-full bg-[#F2A93B]/25" />
           </div>
           {/* космонавт выглядывает из-за планеты */}
-          <div className="absolute inset-x-[22%] top-[18%] animate-bob">
-            <Img src="/images/mascots/astronaut-3d.png" width={256} height={256} className="h-auto w-full drop-shadow-[0_14px_18px_rgba(48,35,79,0.2)]" />
-          </div>
-          <div className="absolute right-[-2%] top-[4%] w-[22%] animate-float-slow">
-            <Img src="/images/decorations/satellite.png" width={256} height={256} className="h-auto w-full" />
-          </div>
-          <div className="absolute bottom-[0%] left-[0%] w-[24%] animate-float" style={{ animationDelay: "-2s" }}>
-            <Img src="/images/decorations/telescope.png" width={256} height={256} className="h-auto w-full" />
-          </div>
-          <div className="absolute bottom-[6%] right-[4%] w-[16%] animate-twinkle">
-            <Img src="/images/decorations/glowing-star.png" width={256} height={256} className="h-auto w-full" />
-          </div>
+          <Deco src="/images/mascots/astronaut-3d.webp" className="inset-x-[22%] top-[18%] animate-bob" imgClassName="h-auto w-full drop-shadow-[0_14px_18px_rgba(48,35,79,0.2)]" />
+          <Deco src="/images/decorations/satellite.webp" className="right-[-2%] top-[4%] w-[22%] animate-float-slow" />
+          <Deco src="/images/decorations/telescope.webp" className="bottom-[0%] left-[0%] w-[24%] animate-float" style={{ animationDelay: "-2s" }} />
+          <Deco src="/images/decorations/glowing-star.webp" className="bottom-[6%] right-[4%] w-[16%] animate-twinkle" />
           <CssPlanet size="10%" from="#D8F0FF" to="#7FC4F5" className="left-[6%] top-[8%] animate-bob" />
         </motion.div>
 
@@ -70,10 +59,7 @@ export function About() {
         <div>
           <Heading id="about" eyebrow={t.about.eyebrow} title={t.about.title} />
           <motion.p
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
+            {...inView(0.4)}
             className="text-pretty mx-auto mt-4 max-w-[60ch] text-center font-semibold leading-relaxed text-ink-soft lg:mx-0 lg:text-left"
             style={{ fontSize: "clamp(0.95rem, 0.88rem + 0.3vw, 1.08rem)" }}
           >
@@ -84,8 +70,8 @@ export function About() {
             {t.about.values.map((v, i) => (
               <motion.li
                 key={i}
-                initial={{ opacity: 0, y: 20, rotate: i % 2 ? 2 : -2 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
                 whileHover={{ y: -4 }}
@@ -96,7 +82,7 @@ export function About() {
                   className="grid h-12 w-12 shrink-0 place-items-center bg-white/80 sm:h-14 sm:w-14"
                   style={{ borderRadius: VALUES[i].shape }}
                 >
-                  <Img src={VALUES[i].img} width={256} height={256} className="h-8 w-8 sm:h-10 sm:w-10" />
+                  <Img src={VALUES[i].img} className="h-8 w-8 sm:h-10 sm:w-10" />
                 </span>
                 <span className="min-w-0">
                   <span className="block text-[0.95rem] font-black leading-tight text-ink sm:text-base">{v.title}</span>

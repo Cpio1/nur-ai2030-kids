@@ -4,10 +4,10 @@ import { motion } from "framer-motion";
 import { Clock3, MapPin, Navigation, Phone } from "lucide-react";
 import { site, twoGisSearchUrl } from "@/config/site";
 import { useLang } from "@/i18n/LanguageProvider";
-import { Img } from "./decor/Img";
+import { Deco, Img } from "./decor/Img";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
 import { Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
-import { Heading, Section, reveal } from "./Section";
+import { Heading, Section, inView } from "./Section";
 
 const STARS = [
   { x: "4%", y: "14%", s: 12, c: "#FFD66B", d: 0.5 },
@@ -61,14 +61,12 @@ function MapCard() {
       </svg>
       <div className="decor absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
         <span className="absolute left-1/2 top-[78%] h-6 w-16 -translate-x-1/2 rounded-[50%] bg-violet/25 animate-ping-soft" />
-        <Img src="/images/decorations/round-pushpin.png" width={256} height={256} className="relative h-16 w-16 animate-bob sm:h-20 sm:w-20" />
+        <Img src="/images/decorations/round-pushpin.webp" className="relative h-16 w-16 animate-bob sm:h-20 sm:w-20" />
       </div>
-      <div className="decor absolute right-4 top-4 w-14 animate-drift" aria-hidden="true">
-        <Img src="/images/decorations/flying-saucer.png" width={256} height={256} className="h-auto w-full" />
-      </div>
+      <Deco src="/images/decorations/flying-saucer.webp" className="right-4 top-4 w-14 animate-drift" />
       <div className="absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-[1.5rem] bg-white/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:p-4">
         <span className="flex min-w-0 flex-1 items-start gap-2">
-          <Img src="/images/decorations/globe-showing-asia-australia.png" width={256} height={256} className="h-8 w-8 shrink-0" />
+          <Img src="/images/decorations/globe-showing-asia-australia.webp" className="h-8 w-8 shrink-0" />
           <span className="min-w-0">
             <span className="block text-sm font-black text-ink">{t.contacts.mapTitle}</span>
             <span className="block text-xs font-semibold text-ink-soft">{t.contacts.mapNote}</span>
@@ -144,10 +142,7 @@ export function Contacts() {
           <p className="mt-2 text-center font-extrabold text-violet lg:text-left">{t.org.name}</p>
 
           <motion.ul
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.3 }}
+            {...inView(0.3)}
             className="mt-4 grid gap-2 sm:grid-cols-2"
           >
             {rows.map((r, i) => {
@@ -185,15 +180,10 @@ export function Contacts() {
         </div>
 
         <motion.div
-          variants={reveal}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          {...inView(0.3)}
           className="relative"
         >
-          <div className="decor absolute -left-6 -top-8 z-10 w-16 animate-float sm:w-20" aria-hidden="true">
-            <Img src="/images/decorations/comet.png" width={256} height={256} className="h-auto w-full" />
-          </div>
+          <Deco src="/images/decorations/comet.webp" className="-left-6 -top-8 z-10 w-16 animate-float sm:w-20" />
           <Star className="decor absolute -right-2 -top-3 z-10 h-7 w-7 animate-twinkle" />
           <Sparkle className="decor absolute -bottom-3 left-10 z-10 h-5 w-5 animate-twinkle" color="#7954D1" />
           <MapCard />

@@ -4,7 +4,7 @@
 
 ## Microsoft Fluent Emoji (3D) — лицензия MIT
 Источник: https://github.com/microsoft/fluentui-emoji
-Файлы: `decorations/*.png`, `food/*.png`, `mascots/astronaut-3d.png`.
+Файлы: `decorations/*.webp`, `food/*.webp`, `mascots/astronaut-3d.webp` (конвертированы из PNG в WebP).
 
 ```
 MIT License
@@ -32,4 +32,4 @@ SOFTWARE.
 
 ## Cartoon Astronaut — OpenClipart, CC0 (общественное достояние)
 Источник: https://commons.wikimedia.org/wiki/File:Cartoon-Astronaut.svg
-Файл: `mascots/astronaut-flag.svg` (оптимизирован SVGO). Также использован в `og-image.png`.
+Файл: `mascots/astronaut-flag.svg` (оптимизирован SVGO). Также использован в `og-image.jpg`.

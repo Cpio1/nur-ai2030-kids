@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useLang } from "@/i18n/LanguageProvider";
-import { Img } from "./decor/Img";
+import { Deco, Img } from "./decor/Img";
 import { Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
 import { Heading, Section } from "./Section";
 
@@ -10,21 +10,21 @@ const PLANETS = [
   {
     grad: "radial-gradient(circle at 32% 28%, #FFE7F2 0%, #FFB9D9 55%, #F28DBB 100%)",
     ring: "#7954D1",
-    img: "/images/decorations/teddy-bear.png",
+    img: "/images/decorations/teddy-bear.webp",
     num: "#F28DBB",
     spot: "#E0679F33",
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #EAF6FF 0%, #A5D8FF 55%, #6DB5EE 100%)",
     ring: "#FFD66B",
-    img: "/images/decorations/balloon.png",
+    img: "/images/decorations/balloon.webp",
     num: "#4F9EDD",
     spot: "#3A86C933",
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #FFF6D8 0%, #FFD66B 55%, #F5B83A 100%)",
     ring: "#FFB9D9",
-    img: "/images/decorations/puzzle-piece.png",
+    img: "/images/decorations/puzzle-piece.webp",
     num: "#E59F1F",
     spot: "#D68A0A33",
   },
@@ -45,12 +45,8 @@ export function Groups() {
     <Section id="groups" bg="#EEF6FF" nextBg="#FFF7E6" wave={2}>
       <StarField stars={STARS} />
       <Nebula className="right-[-5rem] top-16 h-72 w-72" color="#E8DDFF" />
-      <div className="decor absolute left-[2%] top-[38%] hidden w-16 animate-drift md:block" aria-hidden="true">
-        <Img src="/images/decorations/comet.png" width={256} height={256} className="h-auto w-full" />
-      </div>
-      <div className="decor absolute right-[3%] bottom-[16%] hidden w-14 animate-float md:block" aria-hidden="true">
-        <Img src="/images/decorations/flying-saucer.png" width={256} height={256} className="h-auto w-full" />
-      </div>
+      <Deco src="/images/decorations/comet.webp" className="left-[2%] top-[38%] hidden w-16 animate-drift md:block" />
+      <Deco src="/images/decorations/flying-saucer.webp" className="right-[3%] bottom-[16%] hidden w-14 animate-float md:block" />
 
       <div className="container-x">
         <Heading id="groups" eyebrow={t.groups.eyebrow} title={t.groups.title} lead={t.groups.lead} align="center" />
@@ -81,10 +77,10 @@ export function Groups() {
             {PLANETS.map((p, i) => (
               <motion.li
                 key={i}
-                initial={{ opacity: 0, y: 40, scale: 0.85 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
-                transition={{ delay: i * 0.12, type: "spring", stiffness: 140, damping: 16 }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
                 className={`group flex items-center gap-7 px-2 md:flex-col md:gap-3 md:px-0 ${
                   i === 1 ? "flex-row-reverse md:mt-10" : i === 2 ? "md:-mt-2" : "md:mt-1"
                 }`}
@@ -114,7 +110,7 @@ export function Groups() {
                   />
                   {/* житель планеты */}
                   <div className="decor absolute -top-[18%] left-1/2 w-[42%] -translate-x-1/2 transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-6" aria-hidden="true">
-                    <Img src={p.img} width={256} height={256} className="h-auto w-full animate-bob" style={{ animationDelay: `${-i}s` }} />
+                    <Img src={p.img} className="h-auto w-full animate-bob" style={{ animationDelay: `${-i}s` }} />
                   </div>
                   {/* номер */}
                   <span

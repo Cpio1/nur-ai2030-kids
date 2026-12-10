@@ -1,8 +1,24 @@
+# зависимости
 node_modules/
+
+# сборка и кеши Next.js
 .next/
 out/
-next-env.d.ts
+.turbo/
+.cache/
 *.tsbuildinfo
+next-env.d.ts
+
+# автоматически создаётся `next dev`
+AGENTS.md
+
+# логи и системные файлы
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 .DS_Store
+Thumbs.db
+
+# окружение и деплой
 .env*
 .vercel

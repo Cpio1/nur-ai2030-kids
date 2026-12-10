@@ -11,8 +11,8 @@ export function Main({ children }: { children: ReactNode }) {
     <MotionConfig reducedMotion="user">
       <main
         id="main"
-        className="transition-[opacity,filter] duration-150 ease-out"
-        style={{ opacity: switching ? 0.15 : 1, filter: switching ? "blur(2px)" : "none" }}
+        className="transition-opacity duration-150 ease-out"
+        style={{ opacity: switching ? 0.15 : 1 }}
       >
         {children}
       </main>

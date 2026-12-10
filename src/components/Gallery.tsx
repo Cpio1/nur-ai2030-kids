@@ -6,9 +6,9 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import { createPortal } from "react-dom";
 import { useLang } from "@/i18n/LanguageProvider";
 import { asset } from "@/lib/asset";
-import { Img } from "./decor/Img";
+import { Deco, Img } from "./decor/Img";
 import { CssPlanet, Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
-import { Heading, Section, reveal } from "./Section";
+import { Heading, Section, inView } from "./Section";
 
 const STARS = [
   { x: "6%", y: "16%", s: 12, c: "#7954D1", d: 0.4, kind: "sparkle" as const },
@@ -176,22 +176,17 @@ function EmptyState() {
   const { t } = useLang();
   return (
     <motion.div
-      variants={reveal}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.4 }}
+      {...inView(0.4)}
       className="relative mx-auto mt-8 grid max-w-[880px] items-center gap-4 overflow-visible rounded-[2.5rem_4rem_2.5rem_4rem] bg-white/90 p-6 text-center shadow-[0_30px_60px_-36px_#30234f80] sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-10 sm:text-left"
     >
       <div className="decor relative mx-auto h-36 w-36 sm:h-44 sm:w-44" aria-hidden="true">
         <div className="planet absolute inset-[8%]" style={{ background: "radial-gradient(circle at 32% 28%, #FFF1F7, #FFB9D9 60%, #F592C0)" }} />
         <div className="absolute inset-[14%] animate-bob">
-          <Img src="/images/decorations/camera-with-flash.png" width={256} height={256} className="h-full w-full object-contain" />
+          <Img src="/images/decorations/camera-with-flash.webp" className="h-full w-full object-contain" />
         </div>
         <Star className="absolute -right-1 top-2 h-7 w-7 animate-twinkle" />
         <Sparkle className="absolute bottom-3 left-0 h-5 w-5 animate-twinkle" color="#A5D8FF" />
-        <div className="absolute -left-6 -top-4 w-14 animate-drift">
-          <Img src="/images/decorations/cloud.png" width={256} height={256} className="h-auto w-full" />
-        </div>
+        <Deco src="/images/decorations/cloud.webp" className="-left-6 -top-4 w-14 animate-drift" />
       </div>
       <div>
         <p className="text-balance text-xl font-black leading-tight text-ink sm:text-2xl">{t.gallery.emptyTitle}</p>
@@ -241,9 +236,7 @@ export function Gallery({ photos }: { photos: string[] }) {
       <StarField stars={STARS} />
       <Nebula className="-right-20 top-1/4 h-72 w-72" color="#E8DDFF" />
       <CssPlanet size={70} from="#E8F5FF" to="#A5D8FF" ring="#FFD66B" className="left-[4%] top-[12%] hidden animate-float-slow lg:block" />
-      <div className="decor absolute bottom-[14%] right-[4%] hidden w-16 animate-bob lg:block" aria-hidden="true">
-        <Img src="/images/decorations/rainbow.png" width={256} height={256} className="h-auto w-full" />
-      </div>
+      <Deco src="/images/decorations/rainbow.webp" className="bottom-[14%] right-[4%] hidden w-16 animate-bob lg:block" />
 
       <div className="container-x">
         <Heading id="gallery" eyebrow={t.gallery.eyebrow} title={t.gallery.title} lead={t.gallery.lead} align="center" color="#D6588F" />
@@ -252,10 +245,7 @@ export function Gallery({ photos }: { photos: string[] }) {
           <EmptyState />
         ) : (
           <motion.div
-            variants={reveal}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.2 }}
+            {...inView(0.2)}
             className="mx-auto mt-5 max-w-[980px]"
           >
             {/* Основной просмотр */}

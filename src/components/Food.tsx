@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useLang } from "@/i18n/LanguageProvider";
-import { Img } from "./decor/Img";
+import { Deco, Img } from "./decor/Img";
 import { Nebula, Sparkle, StarField } from "./decor/Shapes";
 import { Heading, Section } from "./Section";
 
@@ -10,27 +10,27 @@ const MEALS = [
   {
     grad: "radial-gradient(circle at 32% 28%, #FFFBEA 0%, #FFE59A 60%, #FFCB52 100%)",
     halo: "#FFD66B",
-    imgs: [{ src: "/images/food/pancakes.png", cls: "inset-[14%]" }],
+    imgs: [{ src: "/images/food/pancakes.webp", cls: "inset-[14%]" }],
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #F1FFF6 0%, #C9F2DA 60%, #8EDDB2 100%)",
     halo: "#B8F0D9",
     imgs: [
-      { src: "/images/food/red-apple.png", cls: "left-[12%] top-[20%] w-[52%]" },
-      { src: "/images/food/banana.png", cls: "right-[8%] bottom-[14%] w-[50%] rotate-12" },
+      { src: "/images/food/red-apple.webp", cls: "left-[12%] top-[20%] w-[52%]" },
+      { src: "/images/food/banana.webp", cls: "right-[8%] bottom-[14%] w-[50%] rotate-12" },
     ],
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #FFF1F7 0%, #FFC9E1 60%, #FF9FC9 100%)",
     halo: "#FFB9D9",
-    imgs: [{ src: "/images/food/pot-of-food.png", cls: "inset-[14%]" }],
+    imgs: [{ src: "/images/food/pot-of-food.webp", cls: "inset-[14%]" }],
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #F0F8FF 0%, #C7E6FF 60%, #8CC8F5 100%)",
     halo: "#A5D8FF",
     imgs: [
-      { src: "/images/food/glass-of-milk.png", cls: "left-[14%] top-[14%] w-[50%]" },
-      { src: "/images/food/cookie.png", cls: "right-[10%] bottom-[14%] w-[46%] -rotate-12" },
+      { src: "/images/food/glass-of-milk.webp", cls: "left-[14%] top-[14%] w-[50%]" },
+      { src: "/images/food/cookie.webp", cls: "right-[10%] bottom-[14%] w-[46%] -rotate-12" },
     ],
   },
 ];
@@ -55,12 +55,8 @@ export function Food() {
       <div className="container-x">
         <div className="relative">
           <Heading id="food" eyebrow={t.food.eyebrow} title={t.food.title} lead={t.food.lead} align="center" color="#D4851A" />
-          <div className="decor absolute right-[2%] top-0 hidden w-20 animate-rocket lg:block" aria-hidden="true">
-            <Img src="/images/decorations/rocket.png" width={256} height={256} className="h-auto w-full" />
-          </div>
-          <div className="decor absolute left-[4%] top-2 hidden w-16 animate-bob lg:block" aria-hidden="true">
-            <Img src="/images/decorations/sun-with-face.png" width={256} height={256} className="h-auto w-full" />
-          </div>
+          <Deco src="/images/decorations/rocket.webp" className="right-[2%] top-0 hidden w-20 animate-rocket lg:block" />
+          <Deco src="/images/decorations/sun-with-face.webp" className="left-[4%] top-2 hidden w-16 animate-bob lg:block" />
         </div>
 
         <div className="relative mt-6 lg:mt-10">
@@ -88,10 +84,10 @@ export function Food() {
               return (
                 <motion.li
                   key={i}
-                  initial={{ opacity: 0, y: 50, scale: 0.6, rotate: -20 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.5 }}
-                  transition={{ delay: i * 0.12, type: "spring", stiffness: 160, damping: 15 }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}
                   className={`group flex flex-col items-center text-center ${i % 2 ? "md:mt-10" : ""}`}
                 >
                   <div className="relative aspect-square w-[min(40vw,170px)] md:w-[clamp(140px,min(17vw,27svh),220px)]">

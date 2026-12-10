@@ -3,12 +3,8 @@
 @theme {
   --color-violet: #7954d1;
   --color-violet-600: #6a45c2;
-  --color-violet-700: #5a37ad;
   --color-lavender: #e8ddff;
-  --color-sky: #a5d8ff;
   --color-sun: #ffd66b;
-  --color-pink: #ffb9d9;
-  --color-mint: #b8f0d9;
   --color-cloud: #f8f5ff;
   --color-ink: #30234f;
   --color-ink-soft: #5d4f80;
@@ -19,8 +15,6 @@
   --animate-float: float 6s ease-in-out infinite;
   --animate-float-slow: float 9s ease-in-out infinite;
   --animate-twinkle: twinkle 3.2s ease-in-out infinite;
-  --animate-spin-slow: spin 60s linear infinite;
-  --animate-spin-slower: spin 120s linear infinite;
   --animate-drift: drift 14s ease-in-out infinite;
   --animate-bob: bob 4s ease-in-out infinite;
   --animate-rocket: rocket 7s ease-in-out infinite;
@@ -80,7 +74,7 @@ body {
 html.lang-pending body { opacity: 0; }
 body { transition: opacity 0.2s ease; }
 
-::selection { background: var(--color-pink); color: var(--color-ink); }
+::selection { background: #ffb9d9; color: var(--color-ink); }
 
 :focus-visible {
   outline: 3px solid var(--color-violet);
@@ -131,8 +125,6 @@ img { user-select: none; -webkit-user-drag: none; }
   text-transform: uppercase;
 }
 
-.text-balance { text-wrap: balance; }
-.text-pretty { text-wrap: pretty; }
 
 /* Мягкая «звёздная пыль» на фоне */
 .stardust {

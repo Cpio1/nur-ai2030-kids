@@ -1,14 +1,17 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import type { CSSProperties, ReactNode } from "react";
-import { Wave } from "./decor/Shapes";
-import { Sparkle } from "./decor/Shapes";
+import type { ReactNode } from "react";
+import { Sparkle, Wave } from "./decor/Shapes";
 
-export const reveal: Variants = {
+const reveal: Variants = {
   hidden: { opacity: 0, y: 24 },
   show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1] } },
 };
+
+/** Общие props плавного появления блока при прокрутке. */
+export const inView = (amount = 0.3) =>
+  ({ variants: reveal, initial: "hidden", whileInView: "show", viewport: { once: true, amount } }) as const;
 
 export function Section({
   id,
@@ -16,19 +19,15 @@ export function Section({
   nextBg,
   wave = 0,
   children,
-  className = "",
-  style,
 }: {
   id: string;
   bg: string;
   nextBg: string;
   wave?: 0 | 1 | 2;
   children: ReactNode;
-  className?: string;
-  style?: CSSProperties;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`section ${className}`} style={{ background: bg, ...style }}>
+    <section id={id} aria-labelledby={`${id}-title`} className="section" style={{ background: bg }}>
       {children}
       <div className="absolute inset-x-0 bottom-[-1px] -z-10">
         <Wave fill={nextBg} variant={wave} />
@@ -55,10 +54,7 @@ export function Heading({
   const center = align === "center";
   return (
     <motion.div
-      variants={reveal}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.4 }}
+      {...inView(0.4)}
       className={center ? "mx-auto text-center" : "text-center lg:text-left"}
     >
       <p className="eyebrow inline-flex items-center gap-2" style={{ color }}>

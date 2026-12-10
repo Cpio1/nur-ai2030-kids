@@ -22,7 +22,7 @@ const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "")
 ).replace(/\/$/, "");
-const ogImages = siteUrl ? [{ url: asset("/images/og-image.png"), width: 1200, height: 630, alt: "НҰР-АЙ2030" }] : undefined;
+const ogImages = siteUrl ? [{ url: asset("/images/og-image.jpg"), width: 1200, height: 630, alt: "НҰР-АЙ2030" }] : undefined;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),

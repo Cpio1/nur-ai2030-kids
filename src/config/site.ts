@@ -28,13 +28,6 @@ export const site = {
     close: "17:00",
   },
 
-  facts: {
-    groups: 3,
-    ageFrom: "1,5",
-    ageTo: "5",
-    meals: 4,
-  },
-
   /**
    * Ссылка на документы детского сада.
    * Вставьте ссылку на папку Google Drive или Облако Mail.ru, например:

@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowDown, MessageCircleHeart } from "lucide-react";
 import { site } from "@/config/site";
 import { useLang } from "@/i18n/LanguageProvider";
-import { Img } from "./decor/Img";
+import { Deco, Img } from "./decor/Img";
 import { CssPlanet, Nebula, Orbit, Sparkle, Star, StarField, Wave } from "./decor/Shapes";
 
 const STARS = [
@@ -109,7 +109,7 @@ export function Hero() {
           aria-hidden="true"
         >
           {/* орбиты */}
-          <Orbit className="animate-spin-slower inset-[-6%]" />
+          <Orbit className="inset-[-6%]" />
           <Orbit className="inset-[8%]" color="#FFB9D9" style={{ opacity: 0.6 }} />
 
           {/* большая планета */}
@@ -135,24 +135,16 @@ export function Hero() {
           </div>
 
           {/* луна */}
-          <div className="absolute -right-[2%] top-[0%] w-[24%] animate-bob" style={{ animationDelay: "-1s" }}>
-            <Img src="/images/decorations/first-quarter-moon-face.png" width={256} height={256} className="h-auto w-full" priority />
-          </div>
+          <Deco src="/images/decorations/first-quarter-moon-face.webp" className="-right-[2%] top-[0%] w-[24%] animate-bob" style={{ animationDelay: "-1s" }} priority />
 
           {/* ракета */}
-          <div className="absolute bottom-[4%] left-[-4%] w-[23%] animate-rocket">
-            <Img src="/images/decorations/rocket.png" width={256} height={256} className="h-auto w-full" priority />
-          </div>
+          <Deco src="/images/decorations/rocket.webp" className="bottom-[4%] left-[-4%] w-[23%] animate-rocket" priority />
 
           {/* планета с кольцом */}
-          <div className="absolute left-[0%] top-[10%] w-[19%] animate-float-slow" style={{ animationDelay: "-3s" }}>
-            <Img src="/images/decorations/ringed-planet.png" width={256} height={256} className="h-auto w-full" priority />
-          </div>
+          <Deco src="/images/decorations/ringed-planet.webp" className="left-[0%] top-[10%] w-[19%] animate-float-slow" style={{ animationDelay: "-3s" }} priority />
 
           {/* летающая тарелка */}
-          <div className="absolute bottom-[18%] right-[-6%] w-[18%] animate-drift">
-            <Img src="/images/decorations/flying-saucer.png" width={256} height={256} className="h-auto w-full" />
-          </div>
+          <Deco src="/images/decorations/flying-saucer.webp" className="bottom-[18%] right-[-6%] w-[18%] animate-drift" />
 
           <CssPlanet size="9%" from="#FFE9A8" to="#FFC94A" className="right-[22%] bottom-[2%] animate-bob" />
           <CssPlanet size="7%" from="#FFD9EA" to="#FF9CC7" className="left-[26%] top-[-2%] animate-bob" style={{ animationDelay: "-2s" }} />
