@@ -11,6 +11,7 @@ import { Groups } from "@/components/Groups";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Main } from "@/components/Main";
+import { ShapeDefs } from "@/components/decor/Shapes";
 
 /**
  * Фотографии галереи читаются из public/images/gallery/ во время сборки.
@@ -34,6 +35,7 @@ export default function Page() {
   const photos = getGalleryPhotos();
   return (
     <>
+      <ShapeDefs />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-bold"

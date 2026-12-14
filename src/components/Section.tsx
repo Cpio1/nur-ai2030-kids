@@ -2,7 +2,7 @@
 
 import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
-import { Sparkle, Wave } from "./decor/Shapes";
+import { Sparkle, Squiggle, Wave } from "./decor/Shapes";
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 24 },
@@ -43,6 +43,7 @@ export function Heading({
   lead,
   align = "left",
   color = "#7954D1",
+  squiggle = "#FFD66B",
 }: {
   id: string;
   eyebrow: string;
@@ -50,6 +51,8 @@ export function Heading({
   lead?: string;
   align?: "left" | "center";
   color?: string;
+  /** цвет волнистого подчёркивания — у каждого раздела свой */
+  squiggle?: string;
 }) {
   const center = align === "center";
   return (
@@ -64,6 +67,10 @@ export function Heading({
       <h2 id={`${id}-title`} className="h-section mt-2 text-ink">
         {title}
       </h2>
+      <Squiggle
+        className={`mt-1.5 h-2.5 w-24 sm:w-28 ${center ? "mx-auto" : "mx-auto lg:mx-0"}`}
+        color={squiggle}
+      />
       {lead && (
         <p
           className={`text-pretty mt-3 max-w-[52ch] font-semibold text-ink-soft ${center ? "mx-auto" : "mx-auto lg:mx-0"}`}

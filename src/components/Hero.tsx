@@ -1,11 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowDown, MessageCircleHeart } from "lucide-react";
+import { ArrowDown, Baby, Languages, MessageCircleHeart, Users, Utensils } from "lucide-react";
 import { site } from "@/config/site";
 import { useLang } from "@/i18n/LanguageProvider";
 import { Deco, Img } from "./decor/Img";
-import { CssPlanet, Nebula, Orbit, Sparkle, Star, StarField, Wave } from "./decor/Shapes";
+import { Blob, CssPlanet, Dots, Nebula, Orbit, Sparkle, Star, StarField, Wave } from "./decor/Shapes";
 
 const STARS = [
   { x: "4%", y: "18%", s: 14, c: "#FFD66B", d: 0 },
@@ -18,7 +18,12 @@ const STARS = [
   { x: "97%", y: "30%", s: 12, c: "#7954D1", d: 0.8, kind: "sparkle" as const },
 ];
 
-const STAT_COLORS = ["#FFD66B", "#A5D8FF", "#FFB9D9", "#E8DDFF"];
+const STATS = [
+  { color: "#FFD66B", clip: "clip-sun", icon: Users, radius: "2rem 1.1rem 2rem 1.1rem / 1.6rem 1.1rem 1.6rem 1.1rem" },
+  { color: "#A5D8FF", clip: "clip-cloud", icon: Baby, radius: "1.1rem 2.2rem 1.1rem 2.2rem" },
+  { color: "#FFB9D9", clip: "clip-flower", icon: Utensils, radius: "2.2rem 2.2rem 1rem 2.2rem" },
+  { color: "#C9B5FF", clip: "clip-drop", icon: Languages, radius: "2.2rem 1rem 2.2rem 2.2rem" },
+];
 
 export function Hero() {
   const { t } = useLang();
@@ -37,6 +42,12 @@ export function Hero() {
       <StarField stars={STARS} />
       <Nebula className="-left-24 top-10 h-72 w-72" color="#FFB9D9" style={{ opacity: 0.35 }} />
       <Nebula className="right-[-6rem] top-[30%] h-80 w-80" color="#A5D8FF" style={{ opacity: 0.4 }} />
+      {/* мягкие облака и фигурки фона — небольшие и не заходят на текст */}
+      <Blob kind="cloud" fill="#FFFFFF" className="absolute -left-6 bottom-[22%] -z-10 hidden w-36 opacity-80 animate-drift lg:block" />
+      <Blob kind="cloud" fill="#FFFFFF" className="absolute right-[38%] top-[calc(var(--header-h)+1.5rem)] -z-10 hidden w-20 opacity-70 animate-float-slow lg:block" />
+      <Blob kind="heart" fill="#FFB9D9" className="absolute left-[3%] top-[calc(var(--header-h)+2rem)] -z-10 w-5 rotate-[-14deg] opacity-70 animate-bob sm:w-7" />
+      <Blob kind="flower" fill="#FFD66B" className="absolute right-[4%] top-[calc(var(--header-h)+1rem)] -z-10 w-6 opacity-80 animate-spin-slow sm:w-8 lg:right-[46%]" />
+      <Dots className="absolute bottom-[16%] right-[3%] -z-10 hidden w-24 opacity-70 md:block" />
 
       <div className="container-x grid flex-1 items-center gap-4 py-[clamp(0.75rem,3svh,2.5rem)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
         {/* Текст */}
@@ -56,7 +67,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="relative mt-3 inline-block font-black leading-[0.95] tracking-[-0.02em] text-ink"
+            className="relative mt-2 inline-block font-black leading-[0.95] sm:mt-3 tracking-[-0.02em] text-ink"
             style={{ fontSize: "clamp(2.6rem, 1.4rem + 5vw, 5.4rem)" }}
           >
             <span className="bg-linear-to-br from-[#5a37ad] via-violet to-[#c06bd6] bg-clip-text text-transparent">{site.brand}</span>
@@ -87,7 +98,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.24 }}
-            className="mx-auto mt-5 grid max-w-[420px] grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3 lg:justify-start"
+            className="mx-auto mt-4 grid max-w-[420px] grid-cols-2 sm:mt-5 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:justify-center sm:gap-3 lg:justify-start"
           >
             <a href="#contacts" className="btn btn-primary max-sm:!whitespace-normal max-sm:!px-3 max-sm:!text-[0.9rem]">
               <MessageCircleHeart className="h-5 w-5 shrink-0" />
@@ -105,12 +116,16 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
-          className="decor relative order-1 mx-auto aspect-square w-full max-w-[min(62vw,32svh,260px)] sm:max-w-[min(320px,36svh)] lg:order-2 lg:max-w-[min(100%,calc(100svh-var(--header-h)-250px),560px)]"
+          className="decor relative order-1 mx-auto aspect-square w-full max-w-[min(58vw,29svh,250px)] sm:max-w-[min(300px,34svh)] lg:order-2 lg:max-w-[min(100%,calc(100svh-var(--header-h)-260px),500px)]"
           aria-hidden="true"
         >
-          {/* орбиты */}
-          <Orbit className="inset-[-6%]" />
-          <Orbit className="inset-[8%]" color="#FFB9D9" style={{ opacity: 0.6 }} />
+          {/* мягкая «живая» клякса-подложка и цветочный контур вместо одинаковых кругов */}
+          <div
+            className="absolute inset-[2%] animate-morph"
+            style={{ background: "linear-gradient(140deg, #FFFFFFcc 0%, #F1EAFF 45%, #FFE3F0 100%)", boxShadow: "inset 0 0 0 2px #ffffff" }}
+          />
+          <Blob kind="sun" fill="none" stroke="#FFB9D9" dashed className="absolute inset-[-5%] h-[110%] w-[110%] animate-spin-slow" />
+          <Orbit className="inset-[9%]" color="#A5D8FF" style={{ opacity: 0.5 }} />
 
           {/* большая планета */}
           <div
@@ -148,6 +163,7 @@ export function Hero() {
 
           <CssPlanet size="9%" from="#FFE9A8" to="#FFC94A" className="right-[22%] bottom-[2%] animate-bob" />
           <CssPlanet size="7%" from="#FFD9EA" to="#FF9CC7" className="left-[26%] top-[-2%] animate-bob" style={{ animationDelay: "-2s" }} />
+          <Blob kind="cloud" fill="#FFFFFF" className="absolute bottom-[-2%] left-[18%] w-[26%] animate-drift" style={{ filter: "drop-shadow(0 8px 10px #7954d122)" }} />
           <Star className="absolute right-[18%] top-[22%] h-[5%] w-[5%] animate-twinkle" />
           <Sparkle className="absolute left-[12%] bottom-[34%] h-[4%] w-[4%] animate-twinkle" color="#A5D8FF" />
         </motion.div>
@@ -159,26 +175,35 @@ export function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="mx-auto grid max-w-[980px] grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4"
+          className="mx-auto grid max-w-[980px] grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4"
         >
-          {t.hero.stats.map((s, i) => (
-            <li
-              key={i}
-              className="group flex items-center gap-3 rounded-[1.4rem] bg-white/85 px-3 py-2.5 shadow-[0_14px_30px_-20px_#30234f80] backdrop-blur sm:px-4 sm:py-3"
-              style={{ borderRadius: i % 2 ? "1.6rem 1rem 1.6rem 1rem" : "1rem 1.6rem 1rem 1.6rem" }}
-            >
-              <span
-                className="grid h-10 w-10 shrink-0 place-items-center rounded-full transition-transform group-hover:rotate-12 sm:h-11 sm:w-11"
-                style={{ background: STAT_COLORS[i] }}
+          {t.hero.stats.map((s, i) => {
+            const st = STATS[i];
+            const Icon = st.icon;
+            return (
+              <li
+                key={i}
+                className="group relative flex items-center gap-2.5 bg-white/85 px-2.5 py-2 shadow-[0_14px_30px_-20px_#30234f80] backdrop-blur sm:gap-3 sm:px-4 sm:py-3"
+                style={{ borderRadius: st.radius }}
               >
-                <Star className="h-5 w-5" color="#fff" />
-              </span>
-              <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate text-[1.02rem] font-black text-ink sm:text-lg">{s.value}</span>
-                <span className="truncate text-xs font-bold text-ink-soft sm:text-sm">{s.label}</span>
-              </span>
-            </li>
-          ))}
+                <span
+                  className={`grid h-9 w-9 shrink-0 place-items-center transition-transform duration-500 group-hover:rotate-12 sm:h-12 sm:w-12 ${st.clip}`}
+                  style={{ background: st.color }}
+                >
+                  <Icon className="h-4 w-4 text-ink sm:h-5 sm:w-5" aria-hidden="true" />
+                </span>
+                <span className="flex min-w-0 flex-col leading-tight">
+                  <span className="truncate text-[0.98rem] font-black text-ink sm:text-lg">{s.value}</span>
+                  <span className="truncate text-xs font-bold text-ink-soft sm:text-sm">{s.label}</span>
+                </span>
+                <span
+                  className="decor absolute -top-1.5 right-3 h-3 w-3 rounded-full"
+                  style={{ background: st.color, opacity: 0.8 }}
+                  aria-hidden="true"
+                />
+              </li>
+            );
+          })}
         </motion.ul>
       </div>
 

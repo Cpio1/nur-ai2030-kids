@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import { useLang } from "@/i18n/LanguageProvider";
 import { asset } from "@/lib/asset";
 import { Deco, Img } from "./decor/Img";
-import { CssPlanet, Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
+import { Blob, CssPlanet, Dots, Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
 import { Heading, Section, inView } from "./Section";
 
 const STARS = [
@@ -17,6 +17,9 @@ const STARS = [
   { x: "86%", y: "76%", s: 6, c: "#FF8FC0", d: 0.8, kind: "dot" as const },
   { x: "50%", y: "4%", s: 6, c: "#7954D1", d: 1.6, kind: "dot" as const },
 ];
+
+/** Миниатюры галереи по очереди получают разные рамки */
+const THUMB_SHAPES = ["clip-blobA", "clip-flower", "clip-drop", "clip-cloud", "clip-blobB", "clip-heart", "clip-sun", "clip-blobC"];
 
 /** Обработка свайпа (pointer events — работает и с мышью, и с касанием). */
 function useSwipe(onPrev: () => void, onNext: () => void) {
@@ -177,29 +180,28 @@ function EmptyState() {
   return (
     <motion.div
       {...inView(0.4)}
-      className="relative mx-auto mt-8 grid max-w-[880px] items-center gap-4 overflow-visible rounded-[2.5rem_4rem_2.5rem_4rem] bg-white/90 p-6 text-center shadow-[0_30px_60px_-36px_#30234f80] sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-10 sm:text-left"
+      className="scallop-top relative mx-auto mt-8 grid max-w-[860px] items-center gap-4 bg-white/90 p-6 text-center shadow-[0_30px_60px_-36px_#30234f80] sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-9 sm:text-left"
+      style={{ borderRadius: "2.5rem 4rem 2.5rem 4rem / 2.5rem 3rem 2.5rem 3rem", ["--scallop" as string]: "#FFFFFFe6" }}
     >
-      <div className="decor relative mx-auto h-36 w-36 sm:h-44 sm:w-44" aria-hidden="true">
-        <div className="planet absolute inset-[8%]" style={{ background: "radial-gradient(circle at 32% 28%, #FFF1F7, #FFB9D9 60%, #F592C0)" }} />
-        <div className="absolute inset-[14%] animate-bob">
+      <div className="decor relative mx-auto h-32 w-32 sm:h-40 sm:w-40" aria-hidden="true">
+        <Blob kind="flower" fill="#FFD9EA" className="absolute inset-0 h-full w-full animate-spin-slow" />
+        <div className="clip-blobA absolute inset-[14%]" style={{ background: "radial-gradient(circle at 32% 28%, #FFF1F7, #FFB9D9 60%, #F592C0)" }} />
+        <div className="absolute inset-[22%] animate-bob">
           <Img src="/images/decorations/camera-with-flash.webp" className="h-full w-full object-contain" />
         </div>
-        <Star className="absolute -right-1 top-2 h-7 w-7 animate-twinkle" />
+        <Star className="absolute -right-1 top-2 h-6 w-6 animate-twinkle" />
         <Sparkle className="absolute bottom-3 left-0 h-5 w-5 animate-twinkle" color="#A5D8FF" />
-        <Deco src="/images/decorations/cloud.webp" className="-left-6 -top-4 w-14 animate-drift" />
+        <Deco src="/images/decorations/cloud.webp" className="-left-5 -top-3 w-12 animate-drift" />
       </div>
       <div>
         <p className="text-balance text-xl font-black leading-tight text-ink sm:text-2xl">{t.gallery.emptyTitle}</p>
         <p className="text-pretty mt-2 font-semibold text-ink-soft">{t.gallery.emptyText}</p>
         {/* «плёнка» из будущих кадров */}
         <div className="decor mt-5 flex justify-center gap-2.5 sm:justify-start" aria-hidden="true">
-          {["#E8DDFF", "#A5D8FF", "#FFD66B", "#FFB9D9"].map((c, i) => (
-            <span
-              key={c}
-              className="grid h-12 w-12 place-items-center rounded-2xl sm:h-14 sm:w-14"
-              style={{ background: c, transform: `rotate(${[-6, 4, -3, 6][i]}deg)` }}
-            >
-              <Star className="h-5 w-5 opacity-80" color="#fff" />
+          {(["heart", "cloud", "sun", "drop"] as const).map((k, i) => (
+            <span key={k} className="relative grid h-12 w-12 place-items-center sm:h-14 sm:w-14" style={{ transform: `rotate(${[-6, 4, -3, 6][i]}deg)` }}>
+              <Blob kind={k} fill={["#FFB9D9", "#A5D8FF", "#FFD66B", "#C9B5FF"][i]} className="absolute inset-0 h-full w-full" />
+              <Star className="relative h-4 w-4 opacity-90" color="#fff" />
             </span>
           ))}
         </div>
@@ -237,9 +239,13 @@ export function Gallery({ photos }: { photos: string[] }) {
       <Nebula className="-right-20 top-1/4 h-72 w-72" color="#E8DDFF" />
       <CssPlanet size={70} from="#E8F5FF" to="#A5D8FF" ring="#FFD66B" className="left-[4%] top-[12%] hidden animate-float-slow lg:block" />
       <Deco src="/images/decorations/rainbow.webp" className="bottom-[14%] right-[4%] hidden w-16 animate-bob lg:block" />
+      <Blob kind="heart" fill="#FFB9D9" className="absolute left-[8%] bottom-[18%] -z-10 w-8 -rotate-12 opacity-60 animate-bob" />
+      <Blob kind="heart" fill="#C9B5FF" className="absolute right-[10%] top-[10%] -z-10 w-5 rotate-12 opacity-60" />
+      <Blob kind="cloud" fill="#FFFFFF" className="absolute left-[30%] top-[6%] -z-10 hidden w-24 opacity-70 animate-drift md:block" />
+      <Dots className="absolute bottom-[8%] left-[40%] -z-10 hidden w-24 opacity-60 md:block" />
 
       <div className="container-x">
-        <Heading id="gallery" eyebrow={t.gallery.eyebrow} title={t.gallery.title} lead={t.gallery.lead} align="center" color="#D6588F" />
+        <Heading id="gallery" eyebrow={t.gallery.eyebrow} title={t.gallery.title} lead={t.gallery.lead} align="center" color="#D6588F" squiggle="#C9B5FF" />
 
         {n === 0 ? (
           <EmptyState />
@@ -248,9 +254,18 @@ export function Gallery({ photos }: { photos: string[] }) {
             {...inView(0.2)}
             className="mx-auto mt-5 max-w-[980px]"
           >
-            {/* Основной просмотр */}
+            {/* Основной просмотр: органическая рамка с пунктирной «тенью» */}
+            <div className="relative">
             <div
-              className="group relative h-[clamp(220px,calc(100svh-var(--header-h)-320px),600px)] touch-pan-y overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_60px_-36px_#30234f99]"
+              className="decor absolute inset-0 translate-x-2 translate-y-2 rotate-[1.2deg] border-2 border-dashed border-[#D6588F]/40 sm:translate-x-3 sm:translate-y-3"
+              style={{ borderRadius: "3.2rem 1.6rem 3.6rem 2rem / 2.4rem 3.4rem 2rem 3rem" }}
+              aria-hidden="true"
+            />
+            <Blob kind="flower" fill="#FFD66B" className="absolute -left-3 -top-3 z-10 w-9 animate-spin-slow sm:w-11" />
+            <Blob kind="heart" fill="#FF8FC0" className="absolute -bottom-2 -right-2 z-10 w-7 rotate-12 sm:w-9" />
+            <div
+              className="group relative h-[clamp(220px,calc(100svh-var(--header-h)-380px),560px)] touch-pan-y overflow-hidden bg-white shadow-[0_30px_60px_-36px_#30234f99]"
+              style={{ borderRadius: "3.2rem 1.6rem 3.6rem 2rem / 2.4rem 3.4rem 2rem 3rem" }}
               {...handlers}
             >
               {/* размытая подложка для вертикальных и горизонтальных кадров */}
@@ -291,12 +306,13 @@ export function Gallery({ photos }: { photos: string[] }) {
                   <ArrowBtn dir="next" label={t.gallery.next} onClick={next} className="absolute right-3 top-1/2 -translate-y-1/2" />
                 </>
               )}
-              <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-sm font-extrabold text-ink" aria-live="polite">
+              <span className="pointer-events-none absolute left-6 top-4 rounded-full bg-white/90 px-3 py-1 text-sm font-extrabold text-ink" aria-live="polite">
                 {index + 1} {t.gallery.of} {n}
               </span>
-              <span className="pointer-events-none absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink" aria-hidden="true">
+              <span className="pointer-events-none absolute right-6 top-4 grid h-9 w-9 place-items-center rounded-full bg-white/90 text-ink" aria-hidden="true">
                 <Expand className="h-4 w-4" />
               </span>
+            </div>
             </div>
 
             {/* Лента миниатюр */}
@@ -304,7 +320,7 @@ export function Gallery({ photos }: { photos: string[] }) {
               <ul
                 ref={stripRef}
                 aria-label={t.gallery.thumbs}
-                className="mt-3 flex snap-x gap-2 overflow-x-auto px-1 py-2 [scrollbar-width:thin]"
+                className="mt-4 flex snap-x gap-2.5 [&>li:first-child]:ms-auto [&>li:last-child]:me-auto overflow-x-auto px-2 py-2.5 [scrollbar-width:thin]"
               >
                 {photos.map((src, i) => (
                   <li key={src} className="shrink-0 snap-center">
@@ -313,12 +329,15 @@ export function Gallery({ photos }: { photos: string[] }) {
                       onClick={() => setIndex(i)}
                       aria-label={`${t.gallery.photo} ${i + 1}`}
                       aria-current={i === index ? "true" : undefined}
-                      className={`block h-14 w-14 overflow-hidden rounded-2xl transition sm:h-16 sm:w-20 ${
-                        i === index ? "scale-105 ring-[3px] ring-violet ring-offset-2 ring-offset-[#FFF0F7]" : "opacity-70 hover:opacity-100"
+                      className={`relative block h-14 w-14 rounded-full transition sm:h-16 sm:w-16 ${
+                        i === index ? "scale-110" : "opacity-65 hover:opacity-100"
                       }`}
                     >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={asset(src)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" draggable={false} />
+                      <span className={`block h-full w-full ${THUMB_SHAPES[i % THUMB_SHAPES.length]}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={asset(src)} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" draggable={false} />
+                      </span>
+                      {i === index && <Star className="absolute -bottom-1 left-1/2 h-4 w-4 -translate-x-1/2" color="#7954D1" />}
                     </button>
                   </li>
                 ))}

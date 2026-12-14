@@ -9,6 +9,16 @@ import type { Lang, SectionId } from "@/i18n/translations";
 import { WhatsAppIcon } from "./icons";
 import { Star } from "./decor/Shapes";
 
+const MENU_RADII = [
+  "1.4rem 0.7rem 1.4rem 0.7rem",
+  "0.7rem 1.4rem 0.7rem 1.4rem",
+  "1.6rem 1.6rem 0.7rem 1.6rem",
+  "1.6rem 1.6rem 1.6rem 0.7rem",
+  "0.7rem 1.6rem 1.6rem 1.6rem",
+  "1.6rem 0.7rem 1.6rem 1.6rem",
+];
+const MENU_SHAPES = ["clip-sun", "clip-cloud", "clip-heart", "clip-leaf", "clip-flower", "clip-drop"];
+
 export const SECTION_IDS: SectionId[] = ["about", "groups", "food", "gallery", "documents", "contacts"];
 
 export function LogoMark({ className = "" }: { className?: string }) {
@@ -139,11 +149,15 @@ export function Header() {
   };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 h-[var(--header-h)] transition-[background-color,box-shadow] duration-300 ${
-        scrolled || open ? "bg-white/85 shadow-[0_10px_30px_-18px_#30234f66] backdrop-blur-xl" : "bg-white/40 backdrop-blur-md"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 h-[var(--header-h)]">
+      {/* Фон шапки — отдельным слоем: backdrop-filter на самом <header> сделал бы его
+          контейнером для position:fixed, и затемнение под мобильным меню схлопывалось бы. */}
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 transition-[background-color,box-shadow] duration-300 ${
+          scrolled || open ? "bg-white/85 shadow-[0_10px_30px_-18px_#30234f66] backdrop-blur-xl" : "bg-white/40 backdrop-blur-md"
+        }`}
+      />
       <div className="container-x flex h-full items-center justify-between gap-3">
         <a href="#top" onClick={toTop} aria-label={t.header.toTop} className="group flex min-w-0 items-center gap-2.5 rounded-2xl">
           <LogoMark className="h-10 w-10 shrink-0 transition-transform duration-500 group-hover:rotate-[20deg] lg:h-12 lg:w-12" />
@@ -241,13 +255,14 @@ export function Header() {
                       <a
                         href={`#${id}`}
                         onClick={() => setOpen(false)}
-                        className={`flex min-h-14 items-center gap-2 rounded-2xl px-4 py-3 text-base font-extrabold transition-colors ${
+                        className={`flex min-h-14 items-center gap-2.5 px-4 py-3 text-base font-extrabold transition-colors ${
                           active === id ? "bg-violet text-white" : "bg-cloud text-ink hover:bg-lavender"
                         }`}
+                        style={{ borderRadius: MENU_RADII[i % MENU_RADII.length] }}
                       >
                         <span
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ background: ["#FFD66B", "#A5D8FF", "#FFB9D9", "#B8F0D9", "#E8DDFF", "#FFD66B"][i] }}
+                          className={`h-4 w-4 shrink-0 ${MENU_SHAPES[i % MENU_SHAPES.length]}`}
+                          style={{ background: ["#FFD66B", "#A5D8FF", "#FFB9D9", "#8EDDB2", "#B79CFF", "#FFC24D"][i] }}
                         />
                         {t.nav[id]}
                       </a>

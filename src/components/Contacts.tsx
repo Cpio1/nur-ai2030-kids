@@ -6,8 +6,15 @@ import { site, twoGisSearchUrl } from "@/config/site";
 import { useLang } from "@/i18n/LanguageProvider";
 import { Deco, Img } from "./decor/Img";
 import { InstagramIcon, WhatsAppIcon } from "./icons";
-import { Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
+import { Blob, Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
 import { Heading, Section, inView } from "./Section";
+
+const ROW_RADII = [
+  "1.6rem 1.6rem 1.6rem 0.6rem",
+  "0.6rem 1.6rem 1.6rem 1.6rem",
+  "1.6rem 0.6rem 1.6rem 1.6rem",
+  "1.6rem 1.6rem 0.6rem 1.6rem",
+];
 
 const STARS = [
   { x: "4%", y: "14%", s: 12, c: "#FFD66B", d: 0.5 },
@@ -45,7 +52,8 @@ function MapCard() {
       href={searchUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative block h-[clamp(240px,calc(100svh-var(--header-h)-340px),440px)] overflow-hidden rounded-[2rem_3rem_2rem_3rem] shadow-[0_30px_60px_-36px_#30234f99]"
+      className="group relative block h-[clamp(240px,calc(100svh-var(--header-h)-340px),420px)] overflow-hidden shadow-[0_30px_60px_-36px_#30234f99]"
+      style={{ borderRadius: "5rem 2rem 4.5rem 2.5rem / 4rem 2.5rem 4rem 3rem" }}
       aria-label={`${t.contacts.mapOpen}: ${t.org.address}`}
     >
       <div
@@ -64,7 +72,7 @@ function MapCard() {
         <Img src="/images/decorations/round-pushpin.webp" className="relative h-16 w-16 animate-bob sm:h-20 sm:w-20" />
       </div>
       <Deco src="/images/decorations/flying-saucer.webp" className="right-4 top-4 w-14 animate-drift" />
-      <div className="absolute inset-x-3 bottom-3 flex flex-col gap-2 rounded-[1.5rem] bg-white/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:p-4">
+      <div className="absolute inset-x-3 bottom-3 flex flex-col gap-2 bg-white/95 p-3 shadow-lg backdrop-blur sm:flex-row sm:items-center sm:p-4" style={{ borderRadius: "1.8rem 1rem 2.2rem 1.4rem" }}>
         <span className="flex min-w-0 flex-1 items-start gap-2">
           <Img src="/images/decorations/globe-showing-asia-australia.webp" className="h-8 w-8 shrink-0" />
           <span className="min-w-0">
@@ -85,7 +93,7 @@ export function Contacts() {
   const { t } = useLang();
 
   const rows = [
-    { icon: MapPin, label: t.contacts.address, value: <span>{t.org.address}</span>, color: "#FFB9D9", wide: true },
+    { icon: MapPin, label: t.contacts.address, value: <span>{t.org.address}</span>, color: "#FFB9D9", wide: true, clip: "clip-drop" },
     {
       icon: Phone,
       label: t.contacts.phone,
@@ -95,6 +103,7 @@ export function Contacts() {
         </a>
       ),
       color: "#A5D8FF",
+      clip: "clip-flower",
     },
     {
       icon: InstagramIcon,
@@ -105,6 +114,7 @@ export function Contacts() {
         </a>
       ),
       color: "#E8DDFF",
+      clip: "clip-cloud",
     },
     {
       icon: Clock3,
@@ -121,6 +131,7 @@ export function Contacts() {
       ),
       color: "#FFD66B",
       wide: true,
+      clip: "clip-sun",
     },
   ];
 
@@ -135,10 +146,17 @@ export function Contacts() {
     <Section id="contacts" bg="#FFFFFF" nextBg="#F3EDFF" wave={0}>
       <StarField stars={STARS} />
       <Nebula className="-right-24 top-10 h-80 w-80" color="#FFB9D9" style={{ opacity: 0.25 }} />
+      {/* мягкие волны и облака фона */}
+      <svg viewBox="0 0 1440 200" preserveAspectRatio="none" className="decor absolute inset-x-0 bottom-[3%] -z-10 h-20 w-full opacity-60" aria-hidden="true">
+        <path d="M0 120C180 60 320 160 520 110S860 40 1040 100 1320 150 1440 90" fill="none" stroke="#E8DDFF" strokeWidth="10" strokeLinecap="round" />
+        <path d="M0 160C200 110 360 190 560 150S900 90 1080 140 1340 180 1440 130" fill="none" stroke="#FFE3F0" strokeWidth="8" strokeLinecap="round" />
+      </svg>
+      <Blob kind="cloud" fill="#F3EDFF" className="absolute left-[44%] top-[6%] -z-10 hidden w-24 animate-drift lg:block" />
+      <Blob kind="heart" fill="#FFB9D9" className="absolute right-[4%] bottom-[20%] -z-10 w-6 rotate-12 opacity-70" />
 
       <div className="container-x grid items-center gap-6 lg:grid-cols-[1fr_1fr] lg:gap-12">
         <div>
-          <Heading id="contacts" eyebrow={t.contacts.eyebrow} title={t.contacts.title} />
+          <Heading id="contacts" eyebrow={t.contacts.eyebrow} title={t.contacts.title} squiggle="#8EDDB2" />
           <p className="mt-2 text-center font-extrabold text-violet lg:text-left">{t.org.name}</p>
 
           <motion.ul
@@ -148,8 +166,12 @@ export function Contacts() {
             {rows.map((r, i) => {
               const Icon = r.icon;
               return (
-                <li key={i} className={`flex items-center gap-3 rounded-[1.25rem] bg-cloud/80 px-3 py-2.5 ${r.wide ? "sm:col-span-2" : ""}`}>
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink" style={{ background: r.color }}>
+                <li
+                  key={i}
+                  className={`flex items-center gap-3 bg-cloud/80 px-3 py-2.5 ${r.wide ? "sm:col-span-2" : ""}`}
+                  style={{ borderRadius: ROW_RADII[i % ROW_RADII.length] }}
+                >
+                  <span className={`grid h-11 w-11 shrink-0 place-items-center text-ink ${r.clip}`} style={{ background: r.color }}>
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 text-[0.95rem] font-bold leading-snug text-ink">
@@ -183,6 +205,11 @@ export function Contacts() {
           {...inView(0.3)}
           className="relative"
         >
+          <div
+            className="decor absolute inset-0 -translate-x-2 translate-y-2.5 -rotate-[1.5deg] border-2 border-dashed border-[#8EDDB2]"
+            style={{ borderRadius: "5rem 2rem 4.5rem 2.5rem / 4rem 2.5rem 4rem 3rem" }}
+            aria-hidden="true"
+          />
           <Deco src="/images/decorations/comet.webp" className="-left-6 -top-8 z-10 w-16 animate-float sm:w-20" />
           <Star className="decor absolute -right-2 -top-3 z-10 h-7 w-7 animate-twinkle" />
           <Sparkle className="decor absolute -bottom-3 left-10 z-10 h-5 w-5 animate-twinkle" color="#7954D1" />

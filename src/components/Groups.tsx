@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useLang } from "@/i18n/LanguageProvider";
 import { Deco, Img } from "./decor/Img";
-import { Nebula, Sparkle, Star, StarField } from "./decor/Shapes";
+import { Blob, Dots, Nebula, Sparkle, Star, StarField, type ShapeKind } from "./decor/Shapes";
 import { Heading, Section } from "./Section";
 
 const PLANETS = [
@@ -13,6 +13,10 @@ const PLANETS = [
     img: "/images/decorations/teddy-bear.webp",
     num: "#F28DBB",
     spot: "#E0679F33",
+    back: "cloud" as ShapeKind,
+    backFill: "#FFE3F0",
+    label: "#FFE3F0",
+    radius: "1.6rem 1.6rem 1.6rem 0.6rem",
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #EAF6FF 0%, #A5D8FF 55%, #6DB5EE 100%)",
@@ -20,6 +24,10 @@ const PLANETS = [
     img: "/images/decorations/balloon.webp",
     num: "#4F9EDD",
     spot: "#3A86C933",
+    back: "flower" as ShapeKind,
+    backFill: "#DCEFFF",
+    label: "#DCEFFF",
+    radius: "1.6rem 0.6rem 1.6rem 1.6rem",
   },
   {
     grad: "radial-gradient(circle at 32% 28%, #FFF6D8 0%, #FFD66B 55%, #F5B83A 100%)",
@@ -27,6 +35,10 @@ const PLANETS = [
     img: "/images/decorations/puzzle-piece.webp",
     num: "#E59F1F",
     spot: "#D68A0A33",
+    back: "blobB" as ShapeKind,
+    backFill: "#FFF1C7",
+    label: "#FFF1C7",
+    radius: "0.6rem 1.6rem 1.6rem 1.6rem",
   },
 ];
 
@@ -47,16 +59,24 @@ export function Groups() {
       <Nebula className="right-[-5rem] top-16 h-72 w-72" color="#E8DDFF" />
       <Deco src="/images/decorations/comet.webp" className="left-[2%] top-[38%] hidden w-16 animate-drift md:block" />
       <Deco src="/images/decorations/flying-saucer.webp" className="right-[3%] bottom-[16%] hidden w-14 animate-float md:block" />
+      {/* пузырьки и конфетти фона */}
+      <div className="decor absolute left-[10%] top-[16%] -z-10 hidden h-10 w-10 rounded-full md:block border-2 border-[#A5D8FF]" aria-hidden="true" />
+      <div className="decor absolute left-[14%] top-[24%] -z-10 hidden h-4 w-4 rounded-full md:block bg-[#FFB9D9]/70" aria-hidden="true" />
+      <div className="decor absolute right-[12%] top-[20%] -z-10 hidden h-14 w-14 rounded-full border-2 border-dashed border-[#B79CFF] md:block" aria-hidden="true" />
+      <Dots className="absolute bottom-[10%] left-[4%] -z-10 w-20 opacity-70" />
+      <Blob kind="heart" fill="#FFB9D9" className="absolute right-[6%] top-[8%] -z-10 w-6 rotate-12 opacity-70" />
 
       <div className="container-x">
-        <Heading id="groups" eyebrow={t.groups.eyebrow} title={t.groups.title} lead={t.groups.lead} align="center" />
+        <Heading id="groups" eyebrow={t.groups.eyebrow} title={t.groups.title} lead={t.groups.lead} align="center" squiggle="#A5D8FF" />
 
         <ul className="mt-4 flex flex-wrap justify-center gap-2" aria-label={t.groups.title}>
           {t.groups.chips.map((c, i) => (
             <li
               key={i}
-              className="rounded-full bg-white px-3.5 py-1.5 text-sm font-extrabold text-ink shadow-[0_8px_18px_-14px_#30234f]"
+              className="inline-flex items-center gap-1.5 bg-white py-1.5 pl-2 pr-3.5 text-sm font-extrabold text-ink shadow-[0_8px_18px_-14px_#30234f]"
+              style={{ borderRadius: ["1.2rem 1.2rem 1.2rem 0.4rem", "1.2rem", "1.2rem 1.2rem 0.4rem 1.2rem"][i % 3] }}
             >
+              <Blob kind={(["sun", "heart", "cloud"] as const)[i % 3]} fill={["#FFD66B", "#FFB9D9", "#A5D8FF"][i % 3]} className="h-4 w-4 shrink-0" />
               {c}
             </li>
           ))}
@@ -86,8 +106,14 @@ export function Groups() {
                 }`}
               >
                 <div
-                  className="relative aspect-square w-[clamp(104px,min(34vw,18svh),150px)] shrink-0 md:w-[clamp(120px,min(17vw,23svh),230px)]"
+                  className="relative aspect-square w-[clamp(96px,min(30vw,16svh),140px)] shrink-0 md:w-[clamp(110px,min(15vw,21svh),200px)]"
                 >
+                  {/* своя фигура-подложка у каждой группы: облако, цветок, клякса */}
+                  <Blob
+                    kind={p.back}
+                    fill={p.backFill}
+                    className={`absolute inset-[-14%] h-[128%] w-[128%] transition-transform duration-700 group-hover:rotate-6 ${i === 1 ? "animate-spin-slow" : ""}`}
+                  />
                   {/* кольцо позади */}
                   <div
                     className="decor absolute left-1/2 top-1/2 h-[36%] w-[124%] md:w-[150%] -translate-x-1/2 -translate-y-1/2 -rotate-[14deg] rounded-[50%] border-[6px] transition-transform duration-700 group-hover:-rotate-[2deg] group-focus-within:-rotate-[2deg]"
@@ -123,8 +149,11 @@ export function Groups() {
                   <Sparkle className="decor absolute -right-1 top-[30%] h-4 w-4 animate-twinkle" color="#fff" />
                 </div>
 
-                <div className={`min-w-0 flex-1 md:flex-none md:text-center ${i === 1 ? "text-right md:text-center" : ""}`}>
-                  <h3 className="text-xl font-black text-ink md:text-2xl">{t.groups.names[i]}</h3>
+                <div
+                  className={`min-w-0 flex-1 px-3.5 py-2.5 md:flex-none md:text-center ${i === 1 ? "text-right md:text-center" : ""}`}
+                  style={{ background: `${p.label}cc`, borderRadius: p.radius }}
+                >
+                  <h3 className="text-lg font-black text-ink md:text-2xl">{t.groups.names[i]}</h3>
                   <p className={`mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-ink-soft ${i === 1 ? "flex-row-reverse md:flex-row" : ""}`}>
                     <Star className="h-3.5 w-3.5 shrink-0" />
                     {t.groups.planetTag}

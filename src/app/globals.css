@@ -19,6 +19,8 @@
   --animate-bob: bob 4s ease-in-out infinite;
   --animate-rocket: rocket 7s ease-in-out infinite;
   --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-morph: morph 12s ease-in-out infinite;
+  --animate-spin-slow: spin 60s linear infinite;
 
   @keyframes float {
     0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
@@ -40,6 +42,11 @@
     0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
     50% { transform: translate3d(-10px, -18px, 0) rotate(-4deg); }
   }
+  @keyframes morph {
+    0%, 100% { border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%; }
+    33% { border-radius: 42% 58% 44% 56% / 60% 42% 58% 40%; }
+    66% { border-radius: 52% 48% 62% 38% / 40% 54% 46% 60%; }
+  }
   @keyframes ping-soft {
     0% { transform: scale(1); opacity: 0.55; }
     80%, 100% { transform: scale(1.7); opacity: 0; }
@@ -48,18 +55,19 @@
 
 :root {
   --header-h: 64px;
-  color-scheme: light only;
+  /* Сайт всегда в светлой теме: тёмный режим системы и «принудительная тёмная тема» браузера игнорируются */
+  color-scheme: only light;
 }
 @media (min-width: 1024px) {
   :root { --header-h: 76px; }
 }
 
 html {
+  color-scheme: only light;
   overflow-x: clip;
   background: var(--color-cloud);
   color: var(--color-ink);
   scroll-behavior: smooth;
-  scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -96,6 +104,7 @@ img { user-select: none; -webkit-user-drag: none; }
   justify-content: center;
   padding-block: clamp(1.75rem, 5.5svh, 4.5rem);
   overflow-x: clip;
+  scroll-margin-top: var(--header-h);
 }
 @supports not (height: 100svh) {
   .section { min-height: calc(100vh - var(--header-h)); }
@@ -169,6 +178,33 @@ img { user-select: none; -webkit-user-drag: none; }
   background: var(--color-wa);
   color: #fff;
   box-shadow: 0 10px 24px -12px #25d366cc, inset 0 -3px 0 #00000022;
+}
+
+/* Органические рамки: clipPath из <ShapeDefs/> (Chrome, Safari, Firefox) */
+.clip-cloud { -webkit-clip-path: url(#clip-cloud); clip-path: url(#clip-cloud); }
+.clip-flower { -webkit-clip-path: url(#clip-flower); clip-path: url(#clip-flower); }
+.clip-sun { -webkit-clip-path: url(#clip-sun); clip-path: url(#clip-sun); }
+.clip-drop { -webkit-clip-path: url(#clip-drop); clip-path: url(#clip-drop); }
+.clip-blobA { -webkit-clip-path: url(#clip-blobA); clip-path: url(#clip-blobA); }
+.clip-blobB { -webkit-clip-path: url(#clip-blobB); clip-path: url(#clip-blobB); }
+.clip-blobC { -webkit-clip-path: url(#clip-blobC); clip-path: url(#clip-blobC); }
+.clip-leaf { -webkit-clip-path: url(#clip-leaf); clip-path: url(#clip-leaf); }
+.clip-heart { -webkit-clip-path: url(#clip-heart); clip-path: url(#clip-heart); }
+.clip-arch { -webkit-clip-path: url(#clip-arch); clip-path: url(#clip-arch); }
+.clip-wavyTop { -webkit-clip-path: url(#clip-wavyTop); clip-path: url(#clip-wavyTop); }
+.clip-wavy { -webkit-clip-path: url(#clip-wavy); clip-path: url(#clip-wavy); }
+
+/* Кружевной (фестончатый) край карточки: полукруглые «пузырьки» над верхней границей */
+.scallop-top { position: relative; }
+.scallop-top::before {
+  content: "";
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  top: -9px;
+  height: 10px;
+  background: radial-gradient(circle at 50% 100%, var(--scallop, #fff) 9px, transparent 9.5px) 0 0 / 22px 10px repeat-x;
+  pointer-events: none;
 }
 
 /* Мультяшные CSS-планеты */

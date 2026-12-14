@@ -10,7 +10,7 @@ import { Sparkle, Star } from "./decor/Shapes";
 /**
  * Плавающая кнопка WhatsApp — «космическая капсула-планета».
  * Появляется после первого экрана, скрывается при открытом меню/галерее
- * и рядом с подвалом, чтобы ничего не перекрывать.
+ * в разделе «Байланыс» и рядом с подвалом, чтобы ничего не перекрывать.
  */
 export function FloatingWhatsApp() {
   const { t } = useLang();
@@ -21,7 +21,10 @@ export function FloatingWhatsApp() {
     const update = () => {
       const y = window.scrollY;
       const nearBottom = window.innerHeight + y > document.documentElement.scrollHeight - 140;
-      setVisible(y > window.innerHeight * 0.5 && !nearBottom);
+      // в разделе «Байланыс» уже есть кнопка WhatsApp — плавающая не перекрывает его кнопки
+      const contacts = document.getElementById("contacts")?.getBoundingClientRect();
+      const inContacts = !!contacts && contacts.top < window.innerHeight * 0.75 && contacts.bottom > 0;
+      setVisible(y > window.innerHeight * 0.5 && !nearBottom && !inContacts);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
